@@ -116,6 +116,8 @@ Testes: `python -m unittest discover -s testes -t .`
 
 Instalador: precisa do PyInstaller, do [WiX 3.14](https://github.com/wixtoolset/wix3/releases) e, para a versão enxuta, do gcc. Rode `python instalador/gerar.py <pasta de trabalho> <pasta do WiX>`.
 
+Pacote da Microsoft Store: [`instalador/msix.py`](instalador/msix.py) usa o SDK do Windows. Textos e imagens da ficha ficam em [`loja`](loja/FICHA.md).
+
 ## Limites conhecidos
 
 - O áudio ganha um pequeno atraso. Em jogos de reação rápida, prefira desligar o efeito.
@@ -128,5 +130,7 @@ Instalador: precisa do PyInstaller, do [WiX 3.14](https://github.com/wixtoolset/
 [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) (Google, Apache 2.0),
 [RNNoise](https://github.com/xiph/rnnoise) (Xiph.Org, BSD) e [Flet](https://flet.dev) (Apache 2.0).
 A página usa as fontes Bricolage Grotesque e Instrument Sans (SIL OFL). Código sob a [licença MIT](LICENSE).
+
+[Política de privacidade](https://flavysonfelipe314.github.io/foneboost/privacidade/).
 
 Feito por [Flavyson Felipe](https://www.linkedin.com/in/flavysonfelipe/), com apoio do Claude Code.

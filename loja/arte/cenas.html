@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../docs/fontes/bricolage.woff2);font-weight:200 800}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;font-family:B;color:#fff;position:relative}
+h1{font-size:92px;line-height:.98;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+p{font:400 32px/1.4 "Segoe UI";margin-top:28px;opacity:.88;text-wrap:pretty}
+.c{position:absolute;left:110px;top:50%;transform:translateY(-50%);width:560px}
+img{display:block}.w{position:absolute;left:720px;top:50%;transform:translateY(-50%);width:1130px;border-radius:18px;box-shadow:0 60px 120px #0009}
+.t{position:absolute;right:230px;top:50%;transform:translateY(-50%);height:960px;border-radius:26px;box-shadow:0 60px 120px #0008}
+</style><body><script>
+const cenas=[
+["#1a0f2e,#8a2a3c 60%,#ff6a2b","Mais volume no fone que você já tem.","Até 12 dB de reforço, com limitador para o som não estourar.","inicio","w"],
+["#06232b,#0c5a5e 60%,#3fb79c","Desenhe o seu som.","Dez faixas, espectro ao vivo e perfis que você salva para cada fone.","equalizador","w"],
+["#1b1240,#4b2f9e 60%,#c06be0","Tudo em um atalho.","Ctrl, Alt e B abrem o painel por cima de qualquer programa. Clicou fora, ele some.","painel","t"],
+["#10213f,#25589c 60%,#76b4e8","Sua voz, sem o barulho.","Reduza o ruído do microfone, grave e compare o antes e o depois.","voz","w"],
+["#0c0d11,#23252e 60%,#5a4037","De dia ou à noite.","Tema claro ou escuro, e o som é tratado no próprio PC.","escuro","w"]];
+const [g,h,p,i,k]=cenas[+location.hash.slice(1)||0];
+document.body.style.background=`linear-gradient(135deg,${g})`;
+document.body.innerHTML=`<div class="c"><h1>${h}</h1><p>${p}</p></div><img class="${k}" src="../../docs/img/${i}.webp">`;
+</script>

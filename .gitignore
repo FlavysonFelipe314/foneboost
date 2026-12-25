@@ -10,3 +10,4 @@ __pycache__/
 /ferramentas/
 /relatorio.txt
 /notas.md
+/instalador/*.msix
