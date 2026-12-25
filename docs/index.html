@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -21,12 +21,11 @@
   <nav aria-label="Principal"><a href="#ouca">Ouça</a><a href="#recursos">Recursos</a><a href="#ia">IA</a><a href="#perguntas">Perguntas</a><a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a></nav>
   <a class="btn small" href="#baixar">Baixar</a>
 </header>
-<div class="knob" id="knob" aria-hidden="true"><i></i><b>0 dB</b></div>
 
 <main id="conteudo">
 <section class="hero" id="topo">
   <div class="stage">
-    <div class="glow"></div>
+    <div class="glow" id="glow"></div>
     <canvas id="wave" aria-hidden="true"></canvas>
     <div class="product" id="product"><svg class="buds" viewBox="0 -120 400 430" role="img" aria-label="Fones sem fio saindo do estojo"><defs>
 <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B616D"/><stop offset="0.45" stop-color="#2A2D35"/><stop offset="1" stop-color="#121419"/></linearGradient>
@@ -56,7 +55,7 @@
       <div class="row"><a class="btn" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost-Instalador.exe">Baixar para Windows</a><a class="link" href="#ouca">Ouvir a diferença</a></div>
       <small>Grátis, código aberto, Windows 10 e 11</small>
     </div>
-    <div class="louder" id="louder"><strong id="db">+0 dB</strong><p>de reforço além do 100% do Windows, com um limitador que segura os picos.</p></div>
+    <div class="louder" id="louder"><strong id="db">+0 dB</strong><p>além do 100% do Windows, com um limitador que segura os picos.</p></div>
   </div>
 </section>
 
@@ -151,6 +150,6 @@
 </main>
 
 <footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.png" alt="" width="30" height="30">FoneBoost</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a>.</p><p class="fine">Usa YAMNet, do Google, e RNNoise, da Xiph.Org. Marcas citadas pertencem aos seus donos.</p></div></footer>
-<script src="pagina.js" defer></script>
+<script src="pagina.js?v=2" defer></script>
 </body>
 </html>

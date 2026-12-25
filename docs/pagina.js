@@ -23,41 +23,55 @@ function fit(canvas, context) {
   return [w, h];
 }
 
-function drawHero(t) {
-  const [w, h] = fit(wave, ctx), mid = h * (small.matches ? 0.3 : 0.58);
+/** Onde os fones param: um de cada lado do número, ou acima dele no celular. */
+let half = 0, before = 0;
+function measure() {
+  const probe = $("db"), text = probe.textContent, range = document.createRange();
+  probe.textContent = "+12 dB"; range.selectNodeContents(probe);
+  half = range.getBoundingClientRect().width / 2; probe.textContent = text;
+}
+addEventListener("resize", measure); document.fonts.ready.then(measure);
+
+/** Ondas finas que saem dos fones; o miolo fica livre para o texto. */
+function drawRings(t, x, y, inner, reach, strength) {
+  const [w, h] = fit(wave, ctx), count = 6;
   ctx.clearRect(0, 0, w, h);
-  const gap = 11, power = 0.1 + loud * 0.9;
-  for (let x = 0, i = 0; x < w; x += gap, i++) {
-    const near = Math.exp(-(((x / w - pointer.x) * 5) ** 2));
-    const shape = Math.abs(Math.sin(i * 0.19 + t * 1.7)) * Math.abs(Math.sin(i * 0.071 - t * 0.9)) + 0.25 * Math.abs(Math.sin(i * 0.53 + t * 3.1));
-    const size = 3 + shape * h * 0.4 * power * (0.75 + near * 0.6);
-    ctx.fillStyle = `rgba(255,${Math.round(mix(74, 138, shape))},${Math.round(mix(28, 80, shape))},${small.matches ? 0.8 : mix(clamp((x / w - 0.42) * 4, 0.1), 0.9, clamp(loud * 3))})`;
-    ctx.beginPath(); ctx.roundRect(x, mid - size, 5, size * 2, 3); ctx.fill();
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < count; i++) {
+    const far = ((i + t * 0.35) % count) / count;
+    ctx.strokeStyle = `rgba(255,150,105,${(Math.sin(Math.PI * far) * strength).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x, y, inner + far * reach, 0, Math.PI * 2); ctx.stroke();
   }
 }
 
+const part = (p, from, to) => ease(clamp((p - from) / (to - from)));
 function heroFrame(t) {
-  const p = progress(hero), rise = ease(clamp((p + 0.18 * open) / 0.75));
-  loud += (p - loud) * (calm ? 1 : 0.09);
-  root.style.setProperty("--h", loud.toFixed(3));
-  const lift = mix(105, -50, rise), sway = calm ? 0 : Math.sin(t * 1.4) * 4 * rise;
-  budL.setAttribute("transform", `translate(${mix(34, -14, rise)} ${lift + sway}) rotate(${mix(0, -9, rise)} 122 84)`);
-  budR.setAttribute("transform", `translate(${mix(-34, 14, rise)} ${lift - sway}) rotate(${mix(0, 9, rise)} 278 84)`);
-  shell.setAttribute("transform", `translate(0 ${mix(0, 26, rise)})`);
-  const go = ease(clamp((p - 0.12) / 0.5));
-  if (small.matches) {
-    product.style.transform = `translate(-50%, ${mix(-50, -38, go)}%) scale(${mix(1, 1.12, go)})`;
-  } else {
-    const box = product.offsetLeft + product.offsetWidth / 2;
-    product.style.transform = `translate(${(innerWidth / 2 - box) * go}px, ${mix(-52, -70, go)}%) scale(${mix(1, 0.86, go)})`;
-  }
-  const leave = clamp((p - 0.1) / 0.22);
-  intro.style.opacity = 1 - leave; intro.style.visibility = leave >= 1 ? "hidden" : "visible";
-  intro.style.marginTop = `${-leave * 60}px`;
-  louder.style.opacity = clamp((p - 0.42) / 0.2);
-  const db = `+${Math.round(clamp((p - 0.35) / 0.55) * 12)} dB`;
+  if (!half) measure();
+  loud += (progress(hero) - loud) * (calm ? 1 : 1 - Math.exp(-Math.min(0.1, t - before) * 11));
+  before = t;
+  const p = loud, phone = small.matches, W = wave.clientWidth, H = wave.clientHeight;
+  const size = product.offsetWidth, unit = size / 400;
+  // O conjunto vai para o centro, o estojo desce e some, e só então os fones se abrem.
+  const go = part(p, 0.06, 0.42), leave = part(p, 0.2, 0.42), spread = part(p, 0.3, 0.58);
+  const homeX = product.offsetLeft + (phone ? 0 : size / 2), homeY = product.offsetTop;
+  const x = mix(homeX, W / 2, go), y = mix(homeY, H / 2 - (phone ? 130 : 0), go);
+  product.style.transform = `translate(calc(-50% + ${x - homeX + (phone ? 0 : size / 2)}px), calc(-50% + ${y - homeY}px))`;
+  const peek = mix(100, 30, ease(open)), lift = mix(mix(peek, -30, go), 11, spread);
+  const away = mix(mix(-30, 0, Math.max(go, 0)), (phone ? 92 : (half + size * 0.23) / unit) - 78, spread);
+  const sway = calm ? 0 : Math.sin(t * 1.3) * 3 * go, tilt = mix(0, 8, spread);
+  budL.setAttribute("transform", `translate(${-away} ${lift + sway}) rotate(${-tilt} 122 84)`);
+  budR.setAttribute("transform", `translate(${away} ${lift - sway}) rotate(${tilt} 278 84)`);
+  shell.setAttribute("transform", `translate(0 ${leave * 90})`);
+  shell.setAttribute("opacity", (1 - leave).toFixed(3));
+  const out = clamp((p - 0.04) / 0.16);
+  intro.style.opacity = 1 - out; intro.style.visibility = out >= 1 ? "hidden" : "visible";
+  intro.style.marginTop = `${-out * 50}px`;
+  louder.style.opacity = part(p, 0.46, 0.6);
+  const db = `+${Math.round(clamp((p - 0.46) / 0.36) * 12)} dB`;
   if (db !== shownDb) $("db").textContent = shownDb = db;
-  drawHero(calm ? 0.8 : t);
+  $("glow").style.transform = `translate(${x}px, ${y}px) scale(${(phone ? 0.6 : 0.85) + 0.45 * part(p, 0.4, 0.9)})`;
+  const ring = mix(size * 0.42, phone ? size * 0.5 : half + size * 0.42, spread);
+  drawRings(calm ? 0.5 : t, x, y, ring, mix(size * 0.3, W * 0.42, spread), mix(0.22, 0.5, spread));
 }
 
 /* ---------- ouça: música gerada e tratada no navegador ---------- */
@@ -215,12 +229,11 @@ function rest() {
 const seen = new Set(), watch = new IntersectionObserver((list) => list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" });
 const parts = [[hero, heroFrame], [document.querySelector(".demo"), drawSpec], [document.querySelector(".show"), showcase], [document.querySelector(".ai"), tape], [document.querySelector(".fit"), rest], [document.querySelector(".priv"), rest]];
 parts.forEach(([el]) => watch.observe(el));
-const began = performance.now(), knob = $("knob"), label = knob.querySelector("b");
+const began = performance.now();
 function frame(now) {
-  const t = now / 1000, all = clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight));
+  const t = now / 1000;
   open = calm ? 1 : clamp((now - began - 250) / 1100);
-  knob.style.setProperty("--v", all.toFixed(3)); label.textContent = `${all > 0.02 ? "+" : ""}${Math.round(all * 12)} dB`;
-  $("nav").classList.toggle("solid", scrollY > 40);
+  $("nav").classList.toggle("solid", scrollY > hero.offsetHeight - innerHeight * 0.6);
   parts.forEach(([el, draw]) => { if (seen.has(el)) draw(t); });
   requestAnimationFrame(frame);
 }
