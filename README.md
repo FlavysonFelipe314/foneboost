@@ -4,7 +4,7 @@
 Grátis, sem conta e sem enviar áudio para a internet.</p>
 <p align="center">
 <a href="https://flavysonfelipe314.github.io/foneboost/"><b>Conheça a página</b></a> ·
-<a href="https://github.com/FlavysonFelipe314/foneboost/releases/latest/download/FoneBoost-Instalador.exe"><b>Baixe para Windows</b></a>
+<a href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost-Instalador.exe"><b>Baixe para Windows</b></a>
 </p>
 
 ![Tela inicial do FoneBoost](docs/img/inicio.webp)
@@ -20,7 +20,7 @@ Grátis, sem conta e sem enviar áudio para a internet.</p>
 
 ## Instalação
 
-Baixe o [instalador](https://github.com/FlavysonFelipe314/foneboost/releases/latest) e siga as telas. Tudo vai dentro dele,
+Baixe o [instalador](https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost-Instalador.exe) e siga as telas. Tudo vai dentro dele,
 sem precisar de Python. Requer Windows 10 (versão 2004) ou 11, de 64 bits, e uma segunda saída de som, como o alto-falante do notebook.
 
 O app não tem assinatura digital, então o Windows pode mostrar um aviso: clique em **Mais informações** e em **Executar assim mesmo**.
@@ -114,7 +114,7 @@ python FoneBoost.pyw
 
 Testes: `python -m unittest discover -s testes -t .`
 
-Instalador: precisa do PyInstaller, do Inno Setup 6 e, para a versão enxuta, do gcc. As versões publicadas são montadas pelo [GitHub Actions](.github/workflows/versao.yml). Para montar no seu PC, rode `python instalador/gerar.py <pasta de trabalho>`.
+Instalador: precisa do PyInstaller, do Inno Setup 6 e, para a versão enxuta, do gcc. O [GitHub Actions](.github/workflows/versao.yml) também monta e publica quando há uma etiqueta de versão. No seu PC, rode `python instalador/gerar.py <pasta de trabalho>`.
 
 ## Limites conhecidos
 
