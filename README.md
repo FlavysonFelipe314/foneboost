@@ -129,7 +129,7 @@ Pacote da Microsoft Store: [`instalador/msix.py`](instalador/msix.py) usa o SDK 
 
 [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) (Google, Apache 2.0),
 [RNNoise](https://github.com/xiph/rnnoise) (Xiph.Org, BSD) e [Flet](https://flet.dev) (Apache 2.0).
-A página usa as fontes Bricolage Grotesque e Instrument Sans (SIL OFL). Código sob a [licença MIT](LICENSE).
+A página usa as fontes Bricolage Grotesque e Instrument Sans (SIL OFL) e fotos do [Unsplash](https://unsplash.com/license), com os autores citados no rodapé. Código sob a [licença MIT](LICENSE).
 
 [Política de privacidade](https://flavysonfelipe314.github.io/foneboost/privacidade/).
 

@@ -4,15 +4,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
-const small = matchMedia("(max-width: 900px)");
 /** Quanto de uma seção alta já foi rolado, de 0 a 1. */
 const progress = (el) => clamp(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - innerHeight));
-
-/* ---------- a rolagem é o volume ---------- */
-const hero = document.querySelector(".hero"), wave = $("wave"), ctx = wave.getContext("2d");
-const budL = $("budL"), budR = $("budR"), shell = $("case"), product = $("product"), intro = $("intro"), louder = $("louder");
-let loud = 0, open = 0, pointer = { x: 0.7, y: 0.5 }, shownDb = "";
-addEventListener("pointermove", (e) => { pointer = { x: e.clientX / innerWidth, y: e.clientY / innerHeight }; }, { passive: true });
 
 function fit(canvas, context) {
   const r = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
@@ -23,55 +16,19 @@ function fit(canvas, context) {
   return [w, h];
 }
 
-/** Onde os fones param: um de cada lado do número, ou acima dele no celular. */
-let half = 0, before = 0;
-function measure() {
-  const probe = $("db"), text = probe.textContent, range = document.createRange();
-  probe.textContent = "+12 dB"; range.selectNodeContents(probe);
-  half = range.getBoundingClientRect().width / 2; probe.textContent = text;
-}
-addEventListener("resize", measure); document.fonts.ready.then(measure);
-
-/** Ondas finas que saem dos fones; o miolo fica livre para o texto. */
-function drawRings(t, x, y, inner, reach, strength) {
-  const [w, h] = fit(wave, ctx), count = 6;
-  ctx.clearRect(0, 0, w, h);
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < count; i++) {
-    const far = ((i + t * 0.35) % count) / count;
-    ctx.strokeStyle = `rgba(255,150,105,${(Math.sin(Math.PI * far) * strength).toFixed(3)})`;
-    ctx.beginPath(); ctx.arc(x, y, inner + far * reach, 0, Math.PI * 2); ctx.stroke();
-  }
-}
-
+/* ---------- a rolagem é o volume: a luz sobe pelo cabo ---------- */
+const hero = document.querySelector(".hero"), stage = $("stage"), intro = $("intro"), louder = $("louder");
 const part = (p, from, to) => ease(clamp((p - from) / (to - from)));
+let loud = 0, before = 0, shownDb = "";
 function heroFrame(t) {
-  if (!half) measure();
   loud += (progress(hero) - loud) * (calm ? 1 : 1 - Math.exp(-Math.min(0.1, t - before) * 11));
   before = t;
-  const p = loud, phone = small.matches, W = wave.clientWidth, H = wave.clientHeight;
-  const size = product.offsetWidth, unit = size / 400;
-  // O conjunto vai para o centro, o estojo desce e some, e só então os fones se abrem.
-  const go = part(p, 0.06, 0.42), leave = part(p, 0.2, 0.42), spread = part(p, 0.3, 0.58);
-  const homeX = product.offsetLeft + (phone ? 0 : size / 2), homeY = product.offsetTop;
-  const x = mix(homeX, W / 2, go), y = mix(homeY, H / 2 - (phone ? 130 : 0), go);
-  product.style.transform = `translate(calc(-50% + ${x - homeX + (phone ? 0 : size / 2)}px), calc(-50% + ${y - homeY}px))`;
-  const peek = mix(100, 30, ease(open)), lift = mix(mix(peek, -30, go), 11, spread);
-  const away = mix(mix(-30, 0, Math.max(go, 0)), (phone ? 92 : (half + size * 0.23) / unit) - 78, spread);
-  const sway = calm ? 0 : Math.sin(t * 1.3) * 3 * go, tilt = mix(0, 8, spread);
-  budL.setAttribute("transform", `translate(${-away} ${lift + sway}) rotate(${-tilt} 122 84)`);
-  budR.setAttribute("transform", `translate(${away} ${lift - sway}) rotate(${tilt} 278 84)`);
-  shell.setAttribute("transform", `translate(0 ${leave * 90})`);
-  shell.setAttribute("opacity", (1 - leave).toFixed(3));
-  const out = clamp((p - 0.04) / 0.16);
+  const out = part(loud, 0.04, 0.2);
+  stage.style.setProperty("--lit", part(loud, 0.08, 0.9).toFixed(3));
   intro.style.opacity = 1 - out; intro.style.visibility = out >= 1 ? "hidden" : "visible";
-  intro.style.marginTop = `${-out * 50}px`;
-  louder.style.opacity = part(p, 0.46, 0.6);
-  const db = `+${Math.round(clamp((p - 0.46) / 0.36) * 12)} dB`;
+  louder.style.opacity = part(loud, 0.16, 0.28);
+  const db = `+${Math.round(clamp((loud - 0.2) / 0.65) * 12)} dB`;
   if (db !== shownDb) $("db").textContent = shownDb = db;
-  $("glow").style.transform = `translate(${x}px, ${y}px) scale(${(phone ? 0.6 : 0.85) + 0.45 * part(p, 0.4, 0.9)})`;
-  const ring = mix(size * 0.42, phone ? size * 0.5 : half + size * 0.42, spread);
-  drawRings(calm ? 0.5 : t, x, y, ring, mix(size * 0.3, W * 0.42, spread), mix(0.22, 0.5, spread));
 }
 
 /* ---------- ouça: música gerada e tratada no navegador ---------- */
@@ -233,7 +190,6 @@ function showcase() {
   steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < far) { far = d; best = i; } });
   steps.forEach((s, i) => s.classList.toggle("on", i === best));
   shots.forEach((s, i) => s.classList.toggle("on", i === best));
-  if (!calm) { $("tilt").style.setProperty("--ry", `${mix(-13, 1, pointer.x)}deg`); $("tilt").style.setProperty("--rx", `${mix(5, -3, pointer.y)}deg`); }
 }
 
 /* ---------- a fita da IA ---------- */
@@ -259,25 +215,12 @@ function tape() {
   $("vWhat").textContent = SCENES[now].what; $("vWhy").textContent = SCENES[now].why; $("vDo").textContent = SCENES[now].out;
 }
 
-/* ---------- frase, faixa de fones e números ---------- */
-const sayBox = $("say");
-sayBox.innerHTML = sayBox.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
-const words = [...sayBox.children], belt = document.querySelector(".run");
-function rest() {
-  const r = sayBox.getBoundingClientRect(), p = calm ? 1 : clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.45 + r.height));
-  words.forEach((w, i) => w.classList.toggle("on", i < p * words.length + 0.01));
-  const b = belt.getBoundingClientRect();
-  if (b.top < innerHeight && b.bottom > 0) belt.style.setProperty("--belt", `${-clamp((innerHeight - b.top) / (innerHeight + b.height)) * (belt.scrollWidth - innerWidth) * 0.7}px`);
-}
-
 /* ---------- um só relógio para tudo ---------- */
 const seen = new Set(), watch = new IntersectionObserver((list) => list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" });
-const parts = [[hero, heroFrame], [document.querySelector(".demo"), drawLand], [document.querySelector(".show"), showcase], [document.querySelector(".ai"), tape], [document.querySelector(".fit"), rest], [document.querySelector(".priv"), rest]];
+const parts = [[hero, heroFrame], [document.querySelector(".demo"), drawLand], [document.querySelector(".show"), showcase], [document.querySelector(".ai"), tape]];
 parts.forEach(([el]) => watch.observe(el));
-const began = performance.now();
 function frame(now) {
   const t = now / 1000;
-  open = calm ? 1 : clamp((now - began - 250) / 1100);
   $("nav").classList.toggle("solid", scrollY > hero.offsetHeight - innerHeight * 0.6);
   parts.forEach(([el, draw]) => { if (seen.has(el)) draw(t); });
   requestAnimationFrame(frame);

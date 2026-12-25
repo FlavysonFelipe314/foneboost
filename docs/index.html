@@ -12,7 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="preload" href="fotos/cabo-apagado.webp" as="image">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -24,31 +25,8 @@
 
 <main id="conteudo">
 <section class="hero" id="topo">
-  <div class="stage">
-    <div class="glow" id="glow"></div>
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <div class="product" id="product"><svg class="buds" viewBox="0 -120 400 430" role="img" aria-label="Fones sem fio saindo do estojo"><defs>
-<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B616D"/><stop offset="0.45" stop-color="#2A2D35"/><stop offset="1" stop-color="#121419"/></linearGradient>
-<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B616D"/><stop offset="0.5" stop-color="#2A2D35"/><stop offset="1" stop-color="#121419"/></linearGradient>
-<linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121419"/><stop offset="1" stop-color="#2A2D35"/></linearGradient>
-<radialGradient id="s" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.45"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B717D"/><stop offset="1" stop-color="#1B1D23"/></linearGradient>
-</defs><g id="budL"><g transform="translate(122 84) scale(1 1) rotate(-8)">
-<g transform="translate(-40 28) rotate(42)"><rect x="-17" y="-22" width="34" height="26" rx="10" fill="url(#i)"/><ellipse cx="0" cy="12" rx="25" ry="21" fill="url(#t)"/><ellipse cx="0" cy="23" rx="10" ry="6" fill="#0B0C0F"/><path d="M-17 5 Q-10 -4 2 -4" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-<path d="M-46 -8 C-48 -48 -10 -66 24 -54 C56 -42 62 -4 46 26 C32 52 -6 56 -28 40 C-40 31 -45 12 -46 -8Z" fill="url(#d)"/>
-<ellipse cx="13" cy="-9" rx="29" ry="32" fill="url(#v)" transform="rotate(-18 13 -9)"/>
-<path d="M-32 -20 C-28 -42 -8 -52 12 -50" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5" fill="none" stroke-linecap="round"/>
-<rect x="30" y="20" width="11" height="4" rx="2" fill="#0B0C0F" fill-opacity="0.55" transform="rotate(-50 35 22)"/></g></g><g id="budR"><g transform="translate(278 84) scale(-1 1) rotate(-8)">
-<g transform="translate(-40 28) rotate(42)"><rect x="-17" y="-22" width="34" height="26" rx="10" fill="url(#i)"/><ellipse cx="0" cy="12" rx="25" ry="21" fill="url(#t)"/><ellipse cx="0" cy="23" rx="10" ry="6" fill="#0B0C0F"/><path d="M-17 5 Q-10 -4 2 -4" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-<path d="M-46 -8 C-48 -48 -10 -66 24 -54 C56 -42 62 -4 46 26 C32 52 -6 56 -28 40 C-40 31 -45 12 -46 -8Z" fill="url(#d)"/>
-<ellipse cx="13" cy="-9" rx="29" ry="32" fill="url(#v)" transform="rotate(-18 13 -9)"/>
-<path d="M-32 -20 C-28 -42 -8 -52 12 -50" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5" fill="none" stroke-linecap="round"/>
-<rect x="30" y="20" width="11" height="4" rx="2" fill="#0B0C0F" fill-opacity="0.55" transform="rotate(-50 35 22)"/></g></g><g id="case"><ellipse cx="200" cy="292" rx="140" ry="16" fill="url(#s)"/>
-<rect x="88" y="150" width="224" height="140" rx="68" fill="url(#v)"/>
-<path d="M90 206 Q200 220 310 206" stroke="#000000" stroke-opacity="0.35" stroke-width="2.5" fill="none"/>
-<path d="M118 176 Q150 158 200 158 Q236 158 258 164" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" fill="none" stroke-linecap="round"/>
-<circle cx="200" cy="238" r="4" fill="#FF6A2B"/>
-</g></svg></div>
+  <div class="stage" id="stage">
+    <div class="photo"><img src="fotos/cabo-apagado.webp" alt="Headphone preto com cabo laranja" width="1440" height="1800" fetchpriority="high"><img class="lit" src="fotos/cabo-aceso.webp" alt="" width="1440" height="1800"></div>
     <div class="intro" id="intro">
       <h1>Seu fone pode mais do que você ouve hoje.</h1>
       <p>O FoneBoost aumenta o volume, equaliza e escolhe o melhor som para o que está tocando no seu PC.</p>
@@ -62,8 +40,8 @@
 <section class="demo" id="ouca">
   <canvas id="land" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2>Não acredite. Ouça.</h2>
-    <p class="lead">Coloque seu fone e compare. A música é gerada aqui na página, e os perfis usam a mesma curva do aplicativo.</p>
+    <h2>Compare com o seu fone</h2>
+    <p class="lead">Ouça com e sem o FoneBoost. A música é gerada aqui na página, e os perfis usam a mesma curva do aplicativo.</p>
     <p class="state" id="state">Aperte tocar e veja o som mudar a paisagem</p>
     <div class="console">
       <div class="controls">
@@ -115,17 +93,26 @@
 </section>
 
 <section class="fit">
-  <h2>Serve no fone que você já tem</h2>
-  <div class="belt"><div class="run"><img src="img/buds-preto.svg" alt="Fone sem fio" width="260" height="200" loading="lazy"><img src="img/over-branco.svg" alt="Headphone" width="260" height="200" loading="lazy"><img src="img/stems-branco.svg" alt="Fone com haste" width="260" height="200" loading="lazy"><img src="img/wired-preto.svg" alt="Fone com fio" width="260" height="200" loading="lazy"><img src="img/buds-branco.svg" alt="Fone sem fio branco" width="260" height="200" loading="lazy"><img src="img/over-preto.svg" alt="Headphone preto" width="260" height="200" loading="lazy"><img src="img/stems-preto.svg" alt="Fone com haste preto" width="260" height="200" loading="lazy"><img src="img/wired-branco.svg" alt="Fone com fio branco" width="260" height="200" loading="lazy"><img src="img/buds-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/over-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/stems-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/wired-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/buds-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/over-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/stems-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/wired-branco.svg" alt="" width="260" height="200" loading="lazy"></div></div>
-  <p class="lead">Com fio ou Bluetooth, de qualquer marca. O tratamento acontece no Windows, não no fone.</p>
+  <div class="wrap">
+    <div class="fithead"><h2>Serve no fone que você já tem</h2><p class="lead">O tratamento acontece no Windows, não no fone. Por isso a marca e o tipo não importam.</p></div>
+    <div class="mosaic">
+      <figure><img src="fotos/com-fio.webp" alt="Headphone de couro e alumínio com fio" width="1500" height="1000" loading="lazy"><figcaption>Headphone com fio</figcaption></figure>
+      <figure><img src="fotos/sem-fio.webp" alt="Fones sem fio pretos ao lado do estojo" width="1100" height="884" loading="lazy"><figcaption>Sem fio, por Bluetooth</figcaption></figure>
+      <figure><img src="fotos/cabo-p2.webp" alt="Fones de ouvido claros com conector P2" width="1100" height="805" loading="lazy"><figcaption>O que veio com o celular</figcaption></figure>
+      <figure><img src="fotos/headset.webp" alt="Headset preto com detalhes vermelhos" width="1100" height="1073" loading="lazy"><figcaption>Headset de jogo</figcaption></figure>
+    </div>
+  </div>
 </section>
 
-<section class="priv"><div class="wrap"><p id="say">O som passa pelo seu computador e fica nele. Sem conta, sem anúncio, sem áudio enviado para a internet.</p></div></section>
+<section class="priv">
+  <img src="fotos/escuro.webp" alt="" width="2000" height="1334" loading="lazy">
+  <div class="wrap"><h2>O som é tratado no seu computador e não sai dele.</h2><p class="lead">O FoneBoost não pede conta, não mostra anúncio e não envia áudio para a internet. <a href="privacidade/">Leia a política de privacidade</a>.</p></div>
+</section>
 
 <section class="get" id="baixar">
+  <img class="back" src="fotos/ambar.webp" alt="" width="1700" height="1409" loading="lazy">
   <div class="wrap">
-    <img src="img/icone.png" alt="" width="96" height="96">
-    <h2>Aumente agora</h2>
+    <h2>Coloque o fone e experimente</h2>
     <p class="lead">Um instalador, com tudo dentro. Não precisa de Python nem de nenhum outro programa.</p>
     <a class="btn big" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost.msi">Baixar o FoneBoost</a>
     <p class="fine">Windows 10 (versão 2004) ou 11, 64 bits.</p>
@@ -150,7 +137,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.png" alt="" width="30" height="30">FoneBoost</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a>. <a href="privacidade/">Privacidade</a>.</p><p class="fine">Usa YAMNet, do Google, e RNNoise, da Xiph.Org. Marcas citadas pertencem aos seus donos.</p></div></footer>
-<script src="pagina.js?v=3" defer></script>
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.png" alt="" width="30" height="30">FoneBoost</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a>. <a href="privacidade/">Privacidade</a>.</p><p class="fine">Usa YAMNet, do Google, e RNNoise, da Xiph.Org. Marcas citadas ou visíveis pertencem aos seus donos e não têm relação com o projeto. Fotos do <a href="https://unsplash.com/license">Unsplash</a>: <a href="https://unsplash.com/@_marcinkempa_">Marcin Kempa</a>, <a href="https://unsplash.com/@leecampbell">Lee Campbell</a>, <a href="https://unsplash.com/@hi_roger">Roger Cai</a>, <a href="https://unsplash.com/@homescreenify">Homescreenify</a>, <a href="https://unsplash.com/@ninjason">Jason Leung</a> e <a href="https://unsplash.com/@ziontech">I’M ZION</a>.</p></div></footer>
+<script src="pagina.js?v=4" defer></script>
 </body>
 </html>
