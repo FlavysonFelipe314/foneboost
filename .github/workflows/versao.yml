@@ -1,0 +1,38 @@
+# Uma etiqueta v1.2.3 testa, empacota, confere e publica o instalador.
+name: Publicar versão
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  instalador:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13", cache: pip}
+      - run: python preparar.py
+      - run: python -m unittest discover -s testes -t .
+      - run: python -m pip install --target ferramentas pyinstaller==6.22.3
+      - run: choco install innosetup -y --no-progress
+      - name: Empacotar
+        run: python instalador/gerar.py pacote
+        env: {PYTHONPATH: ferramentas}
+      - name: Conferir o pacote
+        shell: pwsh
+        run: |
+          $app = Start-Process pacote/dist/FoneBoost/FoneBoost.exe -ArgumentList '--autoteste', "$PWD\relatorio.txt" -PassThru
+          if (-not $app.WaitForExit(120000)) { $app.Kill(); throw 'o app não respondeu' }
+          $texto = Get-Content relatorio.txt -Raw -Encoding utf8
+          $texto
+          if ($texto -notmatch 'ia=True abertura=True flet=True') { throw 'pacote incompleto' }
+      - name: Publicar
+        shell: pwsh
+        run: |
+          $soma = (Get-FileHash instalador/FoneBoost-Instalador.exe -Algorithm SHA256).Hash.ToLower()
+          (Get-Content instalador/novidades.md -Raw -Encoding utf8) + "`nSHA-256 do instalador: ``$soma```n" | Set-Content notas.md -Encoding utf8
+          gh release create $env:GITHUB_REF_NAME instalador/FoneBoost-Instalador.exe --title "FoneBoost $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file notas.md
+        env: {GH_TOKEN: "${{ github.token }}"}

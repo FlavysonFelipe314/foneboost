@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoneBoost: mais volume e som melhor para qualquer fone no Windows</title>
+<meta name="description" content="App gratuito para Windows que aumenta o volume, equaliza e ajusta o som do seu fone com uma IA que roda no próprio PC.">
+<meta name="theme-color" content="#0c0d11">
+<meta property="og:title" content="FoneBoost">
+<meta property="og:description" content="Seu fone pode mais do que você ouve hoje. Volume, equalizador e IA local, de graça.">
+<meta property="og:image" content="https://flavysonfelipe314.github.io/foneboost/img/capa.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#topo"><img src="img/icone.png" alt="" width="34" height="34">FoneBoost</a>
+  <nav aria-label="Principal"><a href="#ouca">Ouça</a><a href="#recursos">Recursos</a><a href="#ia">IA</a><a href="#perguntas">Perguntas</a><a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a></nav>
+  <a class="btn small" href="#baixar">Baixar</a>
+</header>
+<div class="knob" id="knob" aria-hidden="true"><i></i><b>0 dB</b></div>
+
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="stage">
+    <div class="glow"></div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="product" id="product"><svg class="buds" viewBox="0 -120 400 430" role="img" aria-label="Fones sem fio saindo do estojo"><defs>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B616D"/><stop offset="0.45" stop-color="#2A2D35"/><stop offset="1" stop-color="#121419"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B616D"/><stop offset="0.5" stop-color="#2A2D35"/><stop offset="1" stop-color="#121419"/></linearGradient>
+<linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121419"/><stop offset="1" stop-color="#2A2D35"/></linearGradient>
+<radialGradient id="s" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.45"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B717D"/><stop offset="1" stop-color="#1B1D23"/></linearGradient>
+</defs><g id="budL"><g transform="translate(122 84) scale(1 1) rotate(-8)">
+<g transform="translate(-40 28) rotate(42)"><rect x="-17" y="-22" width="34" height="26" rx="10" fill="url(#i)"/><ellipse cx="0" cy="12" rx="25" ry="21" fill="url(#t)"/><ellipse cx="0" cy="23" rx="10" ry="6" fill="#0B0C0F"/><path d="M-17 5 Q-10 -4 2 -4" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<path d="M-46 -8 C-48 -48 -10 -66 24 -54 C56 -42 62 -4 46 26 C32 52 -6 56 -28 40 C-40 31 -45 12 -46 -8Z" fill="url(#d)"/>
+<ellipse cx="13" cy="-9" rx="29" ry="32" fill="url(#v)" transform="rotate(-18 13 -9)"/>
+<path d="M-32 -20 C-28 -42 -8 -52 12 -50" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="30" y="20" width="11" height="4" rx="2" fill="#0B0C0F" fill-opacity="0.55" transform="rotate(-50 35 22)"/></g></g><g id="budR"><g transform="translate(278 84) scale(-1 1) rotate(-8)">
+<g transform="translate(-40 28) rotate(42)"><rect x="-17" y="-22" width="34" height="26" rx="10" fill="url(#i)"/><ellipse cx="0" cy="12" rx="25" ry="21" fill="url(#t)"/><ellipse cx="0" cy="23" rx="10" ry="6" fill="#0B0C0F"/><path d="M-17 5 Q-10 -4 2 -4" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<path d="M-46 -8 C-48 -48 -10 -66 24 -54 C56 -42 62 -4 46 26 C32 52 -6 56 -28 40 C-40 31 -45 12 -46 -8Z" fill="url(#d)"/>
+<ellipse cx="13" cy="-9" rx="29" ry="32" fill="url(#v)" transform="rotate(-18 13 -9)"/>
+<path d="M-32 -20 C-28 -42 -8 -52 12 -50" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="30" y="20" width="11" height="4" rx="2" fill="#0B0C0F" fill-opacity="0.55" transform="rotate(-50 35 22)"/></g></g><g id="case"><ellipse cx="200" cy="292" rx="140" ry="16" fill="url(#s)"/>
+<rect x="88" y="150" width="224" height="140" rx="68" fill="url(#v)"/>
+<path d="M90 206 Q200 220 310 206" stroke="#000000" stroke-opacity="0.35" stroke-width="2.5" fill="none"/>
+<path d="M118 176 Q150 158 200 158 Q236 158 258 164" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="200" cy="238" r="4" fill="#FF6A2B"/>
+</g></svg></div>
+    <div class="intro" id="intro">
+      <h1>Seu fone pode mais do que você ouve hoje.</h1>
+      <p>O FoneBoost aumenta o volume, equaliza e escolhe o melhor som para o que está tocando no seu PC.</p>
+      <div class="row"><a class="btn" href="https://github.com/FlavysonFelipe314/foneboost/releases/latest/download/FoneBoost-Instalador.exe">Baixar para Windows</a><a class="link" href="#ouca">Ouvir a diferença</a></div>
+      <small>Grátis, código aberto, Windows 10 e 11</small>
+    </div>
+    <div class="louder" id="louder"><strong id="db">+0 dB</strong><p>de reforço além do 100% do Windows, com um limitador que segura os picos.</p></div>
+  </div>
+</section>
+
+<section class="demo" id="ouca">
+  <div class="wrap">
+    <h2>Não acredite. Ouça.</h2>
+    <p class="lead">Coloque seu fone e compare. A música é gerada aqui na página, e os perfis usam a mesma curva do aplicativo.</p>
+    <div class="console">
+      <div class="screen"><canvas id="spec" aria-hidden="true"></canvas><span id="state">Aperte tocar para começar</span></div>
+      <div class="controls">
+        <button class="play" id="play" aria-pressed="false" aria-label="Tocar a música de exemplo"><svg viewBox="0 0 24 24" width="30" aria-hidden="true"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="ab" role="group" aria-label="Comparar"><button data-ab="off" aria-pressed="false">Original</button><button data-ab="on" aria-pressed="true">Com FoneBoost</button></div>
+        <label class="boost"><span>Reforço <output id="boostOut">+6 dB</output></span><input id="boost" type="range" min="0" max="12" step="0.5" value="6"></label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Perfis de som"></div>
+    </div>
+    <p class="fine">Comece com o volume do PC baixo. É uma simulação no navegador; no aplicativo, o efeito vale para todos os programas.</p>
+  </div>
+</section>
+
+<section class="show" id="recursos">
+  <div class="wrap grid">
+    <div class="steps">
+      <article data-shot="0"><h2>Tudo em uma tela só</h2><p>Volume de 0 a 100%, reforço, perfis e a música que está tocando. O app reconhece o fone conectado e guarda os ajustes de cada um.</p><img src="img/inicio.webp" alt="Tela inicial do FoneBoost" loading="lazy"></article>
+      <article data-shot="1"><h2>Desenhe o seu som</h2><p>Arraste a curva e ouça na hora. São dez faixas, com o espectro ao vivo por trás, e você salva quantos perfis quiser.</p><img src="img/equalizador.webp" alt="Equalizador de dez faixas" loading="lazy"></article>
+      <article data-shot="2"><h2>Chame com um atalho</h2><p class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></p><p>O painel rápido aparece ao lado do relógio, em cima de qualquer programa. Clicou fora, ele some. Prefere outra combinação? Troque nos ajustes.</p><img class="tall" src="img/painel.webp" alt="Painel rápido" loading="lazy"></article>
+      <article data-shot="3"><h2>Sua voz também</h2><p>Bloqueie o ruído do microfone, escolha um tom, grave e compare o antes e o depois. Para usar a voz tratada no Discord ou no Meet, é preciso um cabo de áudio virtual.</p><img src="img/voz.webp" alt="Tela de voz" loading="lazy"></article>
+    </div>
+    <div class="frame" aria-hidden="true"><div class="tilt" id="tilt"><img src="img/inicio.webp" alt=""><img src="img/equalizador.webp" alt=""><img class="tall" src="img/painel.webp" alt=""><img src="img/voz.webp" alt=""></div></div>
+  </div>
+</section>
+
+<section class="ai" id="ia">
+  <div class="pin">
+    <div class="wrap">
+      <h2>A IA percebe o que está tocando</h2>
+      <p class="lead">No modo Automático, uma rede neural ouve o som no seu PC e junta outras pistas antes de trocar o perfil.</p>
+    </div>
+    <div class="tape" id="tape" aria-hidden="true"><div class="reel" id="reel"></div><div class="head"></div></div>
+    <div class="wrap verdict" aria-live="off">
+      <div><span>Tocando agora</span><strong id="vWhat">Uma música</strong></div>
+      <div><span>Pistas</span><strong id="vWhy">Só música, 4 minutos</strong></div>
+      <div class="out"><span>O FoneBoost usa</span><strong id="vDo">Perfil Música</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <h2>Medido com gravações que ela nunca tinha ouvido</h2>
+    <div class="nums" id="nums"><div><strong>94%</strong><p>do tempo de música no perfil certo, entre estúdio e ao vivo.</p></div>
+      <div><strong>2 s</strong><p>para reconhecer o que começou a tocar, na metade das vezes ou mais.</p></div>
+      <div><strong>0</strong><p>segundos de limpeza de voz em 20 minutos de filmes, para não estragar a trilha.</p></div></div>
+    <p class="fine">São 44 gravações do Internet Archive, 62 minutos no total. Em palestras com “aula” no título, a limpeza ficou ligada em 73% do tempo. O método e as limitações estão no <a href="https://github.com/FlavysonFelipe314/foneboost#avaliação-da-ia">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="fit">
+  <h2>Serve no fone que você já tem</h2>
+  <div class="belt"><div class="run"><img src="img/buds-preto.svg" alt="Fone sem fio" width="260" height="200" loading="lazy"><img src="img/over-branco.svg" alt="Headphone" width="260" height="200" loading="lazy"><img src="img/stems-branco.svg" alt="Fone com haste" width="260" height="200" loading="lazy"><img src="img/wired-preto.svg" alt="Fone com fio" width="260" height="200" loading="lazy"><img src="img/buds-branco.svg" alt="Fone sem fio branco" width="260" height="200" loading="lazy"><img src="img/over-preto.svg" alt="Headphone preto" width="260" height="200" loading="lazy"><img src="img/stems-preto.svg" alt="Fone com haste preto" width="260" height="200" loading="lazy"><img src="img/wired-branco.svg" alt="Fone com fio branco" width="260" height="200" loading="lazy"><img src="img/buds-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/over-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/stems-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/wired-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/buds-branco.svg" alt="" width="260" height="200" loading="lazy"><img src="img/over-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/stems-preto.svg" alt="" width="260" height="200" loading="lazy"><img src="img/wired-branco.svg" alt="" width="260" height="200" loading="lazy"></div></div>
+  <p class="lead">Com fio ou Bluetooth, de qualquer marca. O tratamento acontece no Windows, não no fone.</p>
+</section>
+
+<section class="priv"><div class="wrap"><p id="say">O som passa pelo seu computador e fica nele. Sem conta, sem anúncio, sem áudio enviado para a internet.</p></div></section>
+
+<section class="get" id="baixar">
+  <div class="wrap">
+    <img src="img/icone.png" alt="" width="96" height="96">
+    <h2>Aumente agora</h2>
+    <p class="lead">Um instalador, com tudo dentro. Não precisa de Python nem de nenhum outro programa.</p>
+    <a class="btn big" href="https://github.com/FlavysonFelipe314/foneboost/releases/latest/download/FoneBoost-Instalador.exe">Baixar o FoneBoost</a>
+    <p class="fine">Windows 10 (versão 2004) ou 11, 64 bits.</p>
+    <ol class="how">
+      <li><b>Abra o arquivo baixado.</b> O Windows pode mostrar “O Windows protegeu o computador”, porque o app ainda não tem assinatura paga. Clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.</li>
+      <li><b>Conclua a instalação.</b> Ela não pede senha de administrador.</li>
+      <li><b>Conecte o fone e ligue o efeito.</b> O ícone fica ao lado do relógio.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas</h2>
+    <details><summary>Pode estragar o fone ou o ouvido?</summary><p>O limitador impede que o sinal estoure, mas volume alto por muito tempo faz mal à audição com qualquer aplicativo. Suba aos poucos e faça pausas.</p></details>
+    <details><summary>Funciona em qualquer programa?</summary><p>Sim, em praticamente tudo que toca pelo Windows: navegador, Spotify, jogos e chamadas. A exceção são programas que usam o fone em modo exclusivo.</p></details>
+    <details><summary>Por que o Windows mostra o som mudo?</summary><p>Com o efeito ligado, o FoneBoost usa a saída do computador, sem som, para capturar o áudio e mandar a versão tratada ao fone. Ao desligar, tudo volta como estava.</p></details>
+    <details><summary>Preciso de outra saída de som no PC?</summary><p>Sim. É preciso ter outra além do fone, como o alto-falante do notebook ou a saída da placa-mãe.</p></details>
+    <details><summary>Quanto ele pesa?</summary><p>Com a janela fechada e o efeito ligado, uns 110 MB de memória e perto de 2% do processador, medidos em um Ryzen 5. A janela usa mais 250 MB, mas só enquanto está aberta: ao fechar, ela é encerrada e o som continua. No disco são cerca de 175 MB.</p></details>
+    <details><summary>O som atrasa em vídeos e jogos?</summary><p>Há um pequeno atraso, porque o áudio é tratado antes de chegar ao fone. Em vídeos quase não se nota; em jogos de reação rápida, prefira desligar o efeito.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.png" alt="" width="30" height="30">FoneBoost</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a>.</p><p class="fine">Usa YAMNet, do Google, e RNNoise, da Xiph.Org. Marcas citadas pertencem aos seus donos.</p></div></footer>
+<script src="pagina.js" defer></script>
+</body>
+</html>

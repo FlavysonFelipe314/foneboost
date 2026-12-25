@@ -1,0 +1,11 @@
+__pycache__/
+/libs/
+/ajustes.json
+/ajustes.tmp
+/restaurar.json
+/instalador/*.exe
+/.claude/
+/pacote/
+/ferramentas/
+/relatorio.txt
+/notas.md

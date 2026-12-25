@@ -1,0 +1,358 @@
+{
+ "gravacoes": {
+  "aovivo": 12,
+  "estudio": 13,
+  "filme": 10,
+  "palestra": 9
+ },
+ "minutos": {
+  "aovivo": 11.8,
+  "estudio": 12.8,
+  "filme": 19.7,
+  "palestra": 17.7
+ },
+ "tempo_em_cada_perfil": {
+  "aovivo": {
+   "musica": 0.983,
+   "neutro": 0.017
+  },
+  "estudio": {
+   "musica": 0.899,
+   "neutro": 0.101
+  },
+  "filme": {
+   "neutro": 0.431,
+   "video": 0.37,
+   "dialogo": 0.143,
+   "musica": 0.055
+  },
+  "palestra": {
+   "fala": 0.727,
+   "neutro": 0.273
+  }
+ },
+ "espera_mediana_s": 2.0,
+ "trechos_sem_acerto": 4,
+ "trechos": 43,
+ "itens": {
+  "aovivo": [
+   {
+    "id": "alo2005-12-31.matrix.flac16",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "dbarnes2005-03-02.sbd.shnf",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "decemberists2009-05-20.km140.flac24",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "donna2006-07-23.R-1sbd",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "glemon2005-02-26",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "JGF2015-02-24.JGandFriendsStealYourFunkN",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "JohnMayer2010-03-06.DPA4021",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "mc2005-05-28.flac16",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "radams2006-02-15.SD.flac16",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "rre2005-04-06.flacf",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "tprettyman2005-01-30.at831.flac16",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "tsp2007-06-24.ksproul.flac16",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   }
+  ],
+  "estudio": [
+   {
+    "id": "033-Muniagurria",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "badpanda092",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "badpanda093",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "brnet14whyAreWeFighting",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "BS450014",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "ca270_pb",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "ca355_tc",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "ca446_opa",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "csr020",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "kzz003",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "SRmp3_115",
+    "tempo": {
+     "neutro": 0.127,
+     "musica": 0.873
+    }
+   },
+   {
+    "id": "TAM033-Ronan_Dec",
+    "tempo": {
+     "neutro": 0.017,
+     "musica": 0.983
+    }
+   },
+   {
+    "id": "TFR55-LechonesSangrientosAndVulgarDiseas",
+    "tempo": {
+     "neutro": 1.0
+    }
+   }
+  ],
+  "filme": [
+   {
+    "id": "EndoftheWorld",
+    "tempo": {
+     "neutro": 0.475,
+     "video": 0.525
+    }
+   },
+   {
+    "id": "FirstSpaceshipOnVenusMPEG",
+    "tempo": {
+     "neutro": 0.335,
+     "musica": 0.11,
+     "video": 0.555
+    }
+   },
+   {
+    "id": "HerculesUnchained",
+    "tempo": {
+     "neutro": 0.691,
+     "video": 0.309
+    }
+   },
+   {
+    "id": "HouseOnBareMountain",
+    "tempo": {
+     "neutro": 0.284,
+     "dialogo": 0.182,
+     "video": 0.534
+    }
+   },
+   {
+    "id": "nightmare_castle",
+    "tempo": {
+     "neutro": 0.551,
+     "dialogo": 0.301,
+     "musica": 0.148
+    }
+   },
+   {
+    "id": "Phantom_Planet",
+    "tempo": {
+     "neutro": 0.564,
+     "video": 0.436
+    }
+   },
+   {
+    "id": "she_gods_of_shark_reef",
+    "tempo": {
+     "neutro": 0.792,
+     "dialogo": 0.208
+    }
+   },
+   {
+    "id": "The_House_On_Haunted_Hill",
+    "tempo": {
+     "neutro": 0.326,
+     "dialogo": 0.381,
+     "musica": 0.292
+    }
+   },
+   {
+    "id": "TheMagicSword",
+    "tempo": {
+     "neutro": 0.174,
+     "dialogo": 0.36,
+     "video": 0.466
+    }
+   },
+   {
+    "id": "zeitgeist_movie",
+    "tempo": {
+     "neutro": 0.123,
+     "video": 0.877
+    }
+   }
+  ],
+  "palestra": [
+   {
+    "id": "MIT15.S12F18",
+    "tempo": {
+     "neutro": 0.076,
+     "fala": 0.924
+    }
+   },
+   {
+    "id": "MIT18.086S06",
+    "tempo": {
+     "neutro": 0.076,
+     "fala": 0.924
+    }
+   },
+   {
+    "id": "MIT2_71S09",
+    "tempo": {
+     "neutro": 0.538,
+     "fala": 0.462
+    }
+   },
+   {
+    "id": "MIT5.112F05",
+    "tempo": {
+     "neutro": 1.0
+    }
+   },
+   {
+    "id": "MIT6.046JF05",
+    "tempo": {
+     "neutro": 0.419,
+     "fala": 0.581
+    }
+   },
+   {
+    "id": "MIT7.013S05",
+    "tempo": {
+     "neutro": 0.114,
+     "fala": 0.886
+    }
+   },
+   {
+    "id": "MITRES.18-007",
+    "tempo": {
+     "neutro": 0.076,
+     "fala": 0.924
+    }
+   },
+   {
+    "id": "MITRES18_006F10",
+    "tempo": {
+     "neutro": 0.076,
+     "fala": 0.924
+    }
+   },
+   {
+    "id": "SartreAndTheCrisisInMorality",
+    "tempo": {
+     "neutro": 0.076,
+     "fala": 0.924
+    }
+   }
+  ]
+ }
+}
