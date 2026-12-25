@@ -2,7 +2,7 @@
 
 import flet as ft
 
-from . import desenhos
+from .pecas import MODELS
 from .tema import title_of
 
 
@@ -17,15 +17,16 @@ class Aparelho:
         else:
             look = core.data["art"].setdefault(d["label"], {})
 
-            def paint(name):
-                look.update(color=name, photo=None)
+            photo, model = self.look(d)
+
+            def choose(name):
+                look.update(model=name, photo=None)
                 core.touch()
                 self.render()
-            dots = ft.Row([ft.Container(
-                width=26, height=26, border_radius=13, bgcolor=colors[1], tooltip=name,
-                border=ft.Border.all(3, c["accent"] if look.get("color", "Preto") == name and not look.get("photo")
-                                     else c["line"]), on_click=lambda _, n=name: paint(n))
-                for name, colors in desenhos.COLORS.items()], spacing=8)
+            models = ft.Row([ft.Container(
+                self.art(None, 44, name), tooltip=label, border_radius=11, padding=2,
+                border=ft.Border.all(2, c["accent"] if name == model and not photo else ft.Colors.TRANSPARENT),
+                on_click=lambda _, n=name: choose(n)) for name, label in MODELS.items()], spacing=2)
             noise = {True: "Tem cancelamento ativo. Ele é ligado no próprio fone ou no app da marca.",
                      False: "Este modelo não tem cancelamento ativo do som ambiente.",
                      None: "Não sei se este modelo tem cancelamento ativo."}[d["anc"]]
@@ -34,9 +35,8 @@ class Aparelho:
                      ("Bateria", f"{d['battery']}%" if d["battery"] is not None else "Não informada"),
                      ("Ruído externo", noise)]
             hero = self.card(ft.Row([
-                ft.Column([ft.Container(self.art(d, 300), width=340, height=260, border_radius=20,
-                                        bgcolor=c["soft"], alignment=ft.Alignment.CENTER),
-                           ft.Row([dots, self.button("Usar foto", ft.Icons.ADD_PHOTO_ALTERNATE_OUTLINED, self.pick_photo)],
+                ft.Column([self.art(d, 340),
+                           ft.Row([models, self.button("Usar foto", ft.Icons.ADD_PHOTO_ALTERNATE_OUTLINED, self.pick_photo)],
                                   width=340, alignment=ft.MainAxisAlignment.SPACE_BETWEEN)], spacing=14),
                 ft.Column([self.text(title_of(d), 26, weight=ft.FontWeight.W_700, display=True), ft.Container(height=6),
                            *[ft.Row([self.text(k, 14, c["muted"], width=112), self.text(v, 14, expand=True,

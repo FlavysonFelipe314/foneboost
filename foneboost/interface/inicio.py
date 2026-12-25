@@ -30,8 +30,8 @@ class Inicio:
             border_radius=16, height=48, padding=ft.Padding(18, 0, 18, 0), alignment=ft.Alignment.CENTER,
             bgcolor="#2EFFFFFF" if core.bypass else "#17FFFFFF", on_click=self.compare, visible=on)
         hero = ft.Container(ft.Stack([
-            ft.Container(self.canvas("hero", 150), left=0, right=0, bottom=0, height=150),
-            ft.Container(self.art(d, 376), right=22, top=12, opacity=1 if d else 0.35),
+            self.cover(d),
+            ft.Container(self.canvas("hero", 84), left=0, right=0, bottom=0, height=84),
             ft.Container(self.player("#1FFFFFFF", white, grey), left=22, bottom=20, width=430),
             ft.Container(ft.Column([
                 self.text(name, 32, white, ft.FontWeight.W_700, display=True, max_lines=2,

@@ -4,8 +4,12 @@ import os
 import flet as ft
 import flet.canvas as cv
 
-from . import desenhos
+from ..caminhos import ASSETS
 from .tema import DISPLAY, FONT
+
+PHOTOS = ASSETS / "fones"
+MODELS = {"buds": "Intra-auricular", "stems": "Com haste", "over": "Headphone", "wired": "Com fio"}
+ICONS = {"laptop": ft.Icons.LAPTOP_ROUNDED, "screen": ft.Icons.MONITOR_ROUNDED, "virtual": ft.Icons.CABLE_ROUNDED}
 
 
 class Pecas:
@@ -57,13 +61,30 @@ class Pecas:
                          inactive_thumb_color=c["muted"], inactive_track_color=c["soft"],
                          track_outline_color=ft.Colors.TRANSPARENT)
 
-    def art(self, device, size):
+    def look(self, device):
+        """A aparência escolhida: caminho da foto do usuário e modelo de fone."""
         look = self.core.data["art"].get(device["label"], {}) if device else {}
-        if look.get("photo") and os.path.exists(look["photo"]):
-            return ft.Image(src=look["photo"], width=size, height=size * 0.775, fit=ft.BoxFit.CONTAIN,
-                            border_radius=18)
-        return ft.Image(src=desenhos.art(device["shape"] if device else "buds", look.get("color", "Preto")),
-                        width=size, height=size * 0.775, fit=ft.BoxFit.CONTAIN)
+        photo = look.get("photo")
+        return photo if photo and os.path.exists(photo) else None, look.get("model") or (device["shape"] if device else "buds")
+
+    def art(self, device, size, model=None):
+        """Foto do aparelho em um quadro; o que não é fone aparece como ícone."""
+        photo, shape = (None, model) if model else self.look(device)
+        height, radius = round(size * 0.775), max(8, round(size * 0.07))
+        if not photo and shape not in MODELS:
+            return ft.Container(ft.Icon(ICONS.get(shape, ft.Icons.SPEAKER_ROUNDED), size=size * 0.4, color=self.c["muted"]),
+                                width=size, height=height, border_radius=radius, bgcolor=self.c["line"],
+                                alignment=ft.Alignment.CENTER)
+        return ft.Image(src=photo or str(PHOTOS / f"{shape}.webp"), width=size, height=height, border_radius=radius,
+                        fit=ft.BoxFit.CONTAIN if photo else ft.BoxFit.COVER)
+
+    def cover(self, device):
+        """A foto grande da tela inicial, que se mistura ao fundo do cartão."""
+        photo, shape = self.look(device)
+        if photo or shape not in MODELS:
+            return ft.Container(self.art(device, 340), right=30, top=28)
+        return ft.Container(ft.Image(src=str(PHOTOS / f"{shape}-capa.webp"), width=560, height=322, fit=ft.BoxFit.COVER),
+                            right=0, top=0, opacity=1 if device else 0.45)
 
     def canvas(self, name, height, **kw):
         def resized(e):

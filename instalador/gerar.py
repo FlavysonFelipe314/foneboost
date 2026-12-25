@@ -98,6 +98,7 @@ def main():
         "--exclude-module", "flet.testing", "--exclude-module", "flet.pytest_plugin", "--exclude-module", "pandas",
         "--add-data", f"{ROOT / 'assets/icone.ico'};assets", "--add-data", f"{ROOT / 'assets/icone.png'};assets",
         "--add-data", f"{ROOT / 'assets/abertura.png'};assets", "--add-data", f"{ROOT / 'assets/ia'};assets/ia",
+        "--add-data", f"{ROOT / 'assets/fones'};assets/fones",
         "--add-binary", f"{sosfilt};libs/scipy/signal", "--add-binary", f"{cyutility};libs/scipy",
         "--add-binary", f"{LIBS / 'rnnoise/rnnoise.dll'};libs/rnnoise",
     ], check=True, env={**os.environ, "PYTHONPATH": os.pathsep.join(
@@ -110,6 +111,7 @@ def main():
     for extra in [*(app / "_internal").glob("libscipy_openblas*.dll"), app / "_internal/onnxruntime/capi/onnxruntime.dll"]:
         extra.unlink(missing_ok=True)
     shutil.copy2(ROOT / "assets/ia/LICENSE-yamnet.txt", WORK / "licencas/yamnet.txt")
+    shutil.copy2(ROOT / "assets/fones/CREDITOS.txt", WORK / "licencas/fotos.txt")
     shutil.copytree(WORK / "licencas", app / "licencas", dirs_exist_ok=True)
     if "--so-app" in sys.argv:
         return

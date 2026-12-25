@@ -32,7 +32,7 @@ class Ondas:
     def draw_hero(self, size):
         w, h = size
         a = self.c["accent"]
-        fade = ft.PaintLinearGradient((0, 0), (w, 0), ["#00" + a[1:], "#8C" + a[1:], a], [0.0, 0.45, 1.0])
+        fade = ft.PaintLinearGradient((0, 0), (w, 0), ["#00" + a[1:], "#D0" + a[1:], "#38" + a[1:]], [0.0, 0.42, 1.0])
         return [cv.Path(self.mirrored(self.wave, w, h), self.stroke(a, max(2, w / 120 * 0.46), fade))]
 
     def draw_eq(self, size):

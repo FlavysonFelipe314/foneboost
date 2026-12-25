@@ -6,4 +6,4 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 from . import caminhos  # noqa: F401  (deixa as bibliotecas de libs/ disponíveis)
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
