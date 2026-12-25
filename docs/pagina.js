@@ -140,7 +140,7 @@ function schedule() {
 }
 
 function say() {
-  $("state").textContent = !demo.playing ? "Aperte tocar para começar" : demo.on ? `${demo.preset}, reforço de +${String(demo.boost).replace(".", ",")} dB` : "Som original";
+  $("state").textContent = !demo.playing ? "Aperte tocar e veja o som mudar a paisagem" : demo.on ? `${demo.preset}, reforço de +${String(demo.boost).replace(".", ",")} dB` : "Som original";
 }
 $("play").onclick = async () => {
   if (!audio) build();
@@ -163,26 +163,71 @@ const chips = Object.keys(PRESETS).map((name) => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && demo.playing) $("play").click(); });
 
-const spec = $("spec"), sx = spec.getContext("2d"); let bins; const heights = new Float32Array(72);
-function drawSpec(t) {
-  const [w, h] = fit(spec, sx), n = heights.length, gap = w / n;
-  sx.clearRect(0, 0, w, h);
-  if (analyser && demo.playing) analyser.getFloatFrequencyData(bins ||= new Float32Array(analyser.frequencyBinCount));
-  for (let i = 0; i < n; i++) {
-    let goal = 0.03 + 0.03 * Math.abs(Math.sin(i * 0.3 + (calm ? 0 : t)));
-    if (demo.playing && bins) {
-      const f = 30 * 600 ** (i / n), at = Math.max(1, Math.round(f / audio.sampleRate * analyser.fftSize));
-      goal = clamp((bins[at] + 88 + i * 0.22) / 78, 0.015);
+/** Céu (alto e baixo), sol e três serras: a mais distante primeiro. */
+const SCENERY = {
+  "Neutro": ["#17324f", "#8fb7c9", "#f7f0df", "#5b8ba3", "#2f5872", "#132a3e"],
+  "Mais presença": ["#0e3f52", "#f2bd68", "#fff1c4", "#d3824a", "#87483f", "#2c2030"],
+  "Música": ["#24104a", "#ff8a55", "#ffd79a", "#c4456f", "#6c2160", "#260e36"],
+  "Graves fortes": ["#12062e", "#cf2f70", "#ff8f8a", "#84206e", "#45155c", "#170930"],
+  "Voz": ["#0b4244", "#b9dfae", "#fffbe0", "#52a48c", "#246a60", "#0a3034"],
+  "Filmes": ["#080f2a", "#4a7cc4", "#e6edff", "#30508e", "#1b2e60", "#0a1230"],
+};
+const DULL = ["#1c1d22", "#6f7076", "#b9b9bd", "#5c5d63", "#3b3c42", "#1b1c20"];
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const land = $("land"), lx = land.getContext("2d"), POINTS = 15;
+const ridges = [0, 1, 2].map(() => new Float32Array(POINTS)), paint = SCENERY["Música"].map(rgb);
+const stars = Array.from({ length: 70 }, (_, i) => [(i * 0.618) % 1, ((i * 0.377) % 1) ** 1.4 * 0.5, 0.6 + (i % 4) * 0.35]);
+let bins, sun = 0;
+
+/** Volume de um trecho do espectro, de 0 a 1. */
+function loudness(freq) {
+  const at = Math.max(1, Math.round(freq / audio.sampleRate * analyser.fftSize));
+  return clamp((Math.max(bins[at], bins[at + 1]) + 88 + 9 * Math.log2(freq / 60) * 0.35) / 78);
+}
+
+function drawLand(t) {
+  const [w, h] = fit(land, lx), alive = demo.playing && analyser, goal = demo.on ? SCENERY[demo.preset] : DULL;
+  if (alive) analyser.getFloatFrequencyData(bins ||= new Float32Array(analyser.frequencyBinCount));
+  paint.forEach((c, i) => rgb(goal[i]).forEach((v, k) => { c[k] += (v - c[k]) * (calm ? 1 : 0.07); }));
+  const color = paint.map((c) => `rgb(${c.map(Math.round)})`), clock = calm ? 0 : t;
+  // A serra começa acima dos controles, qualquer que seja a altura da tela.
+  const base = $("state").offsetTop + $("state").offsetHeight, room = $("state").offsetTop - document.querySelector(".demo .lead").offsetTop;
+  const sky = lx.createLinearGradient(0, 0, 0, base);
+  sky.addColorStop(0, color[0]); sky.addColorStop(1, color[1]);
+  lx.fillStyle = sky; lx.fillRect(0, 0, w, h);
+  lx.fillStyle = "#fff";
+  stars.forEach(([x, y, r], i) => {
+    lx.globalAlpha = (0.35 + 0.35 * Math.sin(clock * 1.4 + i * 2)) * (1 - y * 1.8);
+    lx.beginPath(); lx.arc(x * w, y * base, r, 0, 7); lx.fill();
+  });
+  // O sol nasce com a rolagem e pulsa com o grave.
+  const seenPart = clamp((innerHeight - land.getBoundingClientRect().top) / (innerHeight * 1.1));
+  sun += ((alive ? loudness(60) : 0.35 + 0.05 * Math.sin(clock)) - sun) * 0.3;
+  const sr = Math.min(w * 0.13, room * 0.24) * (0.86 + sun * 0.32), sy = base - room * mix(0.05, 0.42, ease(seenPart));
+  const [r, g, b] = paint[2].map(Math.round), halo = lx.createRadialGradient(w / 2, sy, sr * 0.8, w / 2, sy, sr * 3.4);
+  halo.addColorStop(0, `rgba(${r},${g},${b},.5)`); halo.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  lx.globalAlpha = 1; lx.fillStyle = halo; lx.fillRect(0, 0, w, h);
+  lx.fillStyle = color[2]; lx.beginPath(); lx.arc(w / 2, sy, sr, 0, 7); lx.fill();
+  // Agudos ao longe, médios no meio e graves na frente.
+  [[2600, 13000, 0.66, 0.34], [320, 2400, 0.6, 0.12], [40, 290, 0.5, -0.12]].forEach(([low, high, reach, foot], layer) => {
+    const line = ridges[layer], y = (i) => base - room * (foot * 0.55 + line[i] * reach * 0.8);
+    for (let i = 0; i < POINTS; i++) {
+      const shape = 0.55 + 0.45 * Math.sin(i * 2.4 + layer * 1.9);
+      const level = alive ? loudness(low * (high / low) ** (Math.abs(i / (POINTS - 1) - 0.5) * 2)) : 0.3 + 0.07 * Math.sin(clock * 0.8 + i + layer * 2);
+      line[i] += (level * mix(0.45, 1, shape) - line[i]) * (alive ? 0.24 : 0.08);
     }
-    heights[i] += (goal - heights[i]) * 0.3;
-    const size = heights[i] * h * 0.86;
-    sx.fillStyle = demo.on ? `rgb(255 ${106 + i} ${43 + i})` : "#8b8890";
-    sx.beginPath(); sx.roundRect(i * gap + 2, h - size, gap - 4, size + 6, 5); sx.fill();
-  }
+    const dx = w / (POINTS - 1);
+    lx.fillStyle = color[3 + layer]; lx.beginPath(); lx.moveTo(0, h); lx.lineTo(0, y(0));
+    for (let i = 0; i < POINTS - 1; i++) lx.bezierCurveTo((i + 0.45) * dx, y(i), (i + 0.55) * dx, y(i + 1), (i + 1) * dx, y(i + 1));
+    lx.lineTo(w, h); lx.fill();
+  });
 }
 
 /* ---------- telas do app ---------- */
 const steps = [...document.querySelectorAll(".steps article")], shots = [...document.querySelectorAll(".tilt img")];
+// No celular, cada tela entra em cena quando a própria imagem aparece.
+const enter = new IntersectionObserver((list) => list.forEach((e) => e.target.closest("article").classList.toggle("seen", e.isIntersecting)), { threshold: 0.2 });
+steps.forEach((s) => enter.observe(s.lastElementChild));
 function showcase() {
   let best = 0, far = Infinity;
   steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < far) { far = d; best = i; } });
@@ -227,7 +272,7 @@ function rest() {
 
 /* ---------- um só relógio para tudo ---------- */
 const seen = new Set(), watch = new IntersectionObserver((list) => list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "80px" });
-const parts = [[hero, heroFrame], [document.querySelector(".demo"), drawSpec], [document.querySelector(".show"), showcase], [document.querySelector(".ai"), tape], [document.querySelector(".fit"), rest], [document.querySelector(".priv"), rest]];
+const parts = [[hero, heroFrame], [document.querySelector(".demo"), drawLand], [document.querySelector(".show"), showcase], [document.querySelector(".ai"), tape], [document.querySelector(".fit"), rest], [document.querySelector(".priv"), rest]];
 parts.forEach(([el]) => watch.observe(el));
 const began = performance.now();
 function frame(now) {

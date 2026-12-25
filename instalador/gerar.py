@@ -1,6 +1,6 @@
-"""Gera o FoneBoost.exe (PyInstaller) e o instalador (Inno Setup).
+"""Gera o FoneBoost.exe (PyInstaller) e o instalador MSI (WiX 3).
 
-Uso: python instalador/gerar.py <pasta de trabalho>
+Uso: python instalador/gerar.py <pasta de trabalho> <pasta do WiX>
 """
 import os
 import re
@@ -10,12 +10,12 @@ import sys
 from pathlib import Path
 
 from enxuga import slim
+from msi import build_msi
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = Path(sys.argv[1]).resolve()
 LIBS = ROOT / "libs"
 VERSION = re.search(r'__version__ = "(.+?)"', (ROOT / "foneboost/__init__.py").read_text(encoding="utf-8"))[1]
-ISCC = Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe")
 
 RNNOISE = """RNNoise
 Copyright (c) 2017, Mozilla
@@ -60,6 +60,20 @@ def licenses(folder):
             shutil.copy2(file, folder / f"{name}{'-' + str(i) if i else ''}.txt")
 
 
+def identity(path):
+    """Nome, autor e versão que o Windows mostra nas propriedades do programa."""
+    numbers = tuple(int(n) for n in VERSION.split(".")) + (0,)
+    fields = {"CompanyName": "Flavyson Felipe", "FileDescription": "FoneBoost", "FileVersion": VERSION,
+              "InternalName": "FoneBoost", "LegalCopyright": "© 2026 Flavyson Felipe. Licença MIT.",
+              "OriginalFilename": "FoneBoost.exe", "ProductName": "FoneBoost", "ProductVersion": VERSION}
+    strings = ", ".join(f"StringStruct({k!r}, {v!r})" for k, v in fields.items())
+    path.write_text(f"""VSVersionInfo(
+  ffi=FixedFileInfo(filevers={numbers}, prodvers={numbers}, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1),
+  kids=[StringFileInfo([StringTable("041604B0", [{strings}])]),
+        VarFileInfo([VarStruct("Translation", [0x0416, 1200])])])""", encoding="utf-8")
+    return str(path)
+
+
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(LIBS))
@@ -72,7 +86,8 @@ def main():
     subprocess.run([
         # -S: ignora bibliotecas de outros projetos instaladas neste PC.
         sys.executable, "-S", "-m", "PyInstaller", str(ROOT / "FoneBoost.pyw"), "--name", "FoneBoost", "--noconfirm",
-        "--windowed", "--onedir", "--icon", str(ROOT / "assets/icone.ico"), "--log-level", "WARN",
+        "--windowed", "--onedir", "--icon", str(ROOT / "assets/icone.ico"),
+        "--version-file", identity(WORK / "versao.txt"), "--noupx", "--log-level", "WARN",
         "--distpath", str(WORK / "dist"), "--workpath", str(WORK / "build"), "--specpath", str(WORK),
         "--paths", str(LIBS), "--paths", str(ROOT), "--collect-submodules", "foneboost", "--hidden-import", "pystray._win32",
         "--collect-submodules", "flet", "--collect-submodules", "flet_desktop", "--collect-data", "flet",
@@ -98,8 +113,7 @@ def main():
     shutil.copytree(WORK / "licencas", app / "licencas", dirs_exist_ok=True)
     if "--so-app" in sys.argv:
         return
-    subprocess.run([str(ISCC), "/Qp", f"/DOrigem={app}", f"/DVersao={VERSION}", f"/DSaida={ROOT / 'instalador'}",
-                    f"/DRaiz={ROOT}", str(ROOT / "instalador/FoneBoost.iss")], check=True)
+    build_msi(app, ROOT, WORK / "msi", Path(sys.argv[2]).resolve(), VERSION)
 
 
 main()

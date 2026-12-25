@@ -20,6 +20,7 @@ class Background:
         self.kernel.CreateEventW.restype = ctypes.c_void_p
         self.kernel.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
         self.called = self.kernel.CreateEventW(None, False, False, "FoneBoost-abrir")
+        self.asked_out = self.kernel.CreateEventW(None, False, False, "FoneBoost-fechar")
 
     def act(self, name, *args):
         """Ação do ícone ou do atalho; pode vir de qualquer linha de execução."""
@@ -48,6 +49,8 @@ class Background:
         while not self.closing:
             if self.kernel.WaitForSingleObject(self.called, 250) == 0:
                 self.act("open")
+            if self.kernel.WaitForSingleObject(self.asked_out, 0) == 0:
+                self.act("quit")
             self.core.sync_volume()
             self.tray.refresh()
             window = self.window

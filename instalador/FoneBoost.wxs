@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instalador do FoneBoost. As marcas entre arrobas são preenchidas por instalador/msi.py. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="FoneBoost" Language="1046" Codepage="1252" Version="@VERSAO@" Manufacturer="Flavyson Felipe" UpgradeCode="@UPGRADE@">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64" Languages="1046" SummaryCodepage="1252"
+             Description="Instalador do FoneBoost" Comments="Volume, equalizador e voz limpa para qualquer fone"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <MajorUpgrade Schedule="afterInstallValidate" AllowSameVersionUpgrades="yes" DowngradeErrorMessage="Uma versão mais nova do FoneBoost já está instalada."/>
+
+    <!-- O MSI enxerga o Windows 11 como 8.1; o número verdadeiro está no Registro. -->
+    <Property Id="BUILD"><RegistrySearch Id="Build" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes"/></Property>
+    <Condition Message="O FoneBoost precisa do Windows 10 versão 2004 ou mais novo, de 64 bits."><![CDATA[Installed OR (VersionNT64 AND BUILD >= 19041)]]></Condition>
+
+    <Icon Id="Icone.ico" SourceFile="@RAIZ@\assets\icone.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Icone.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://flavysonfelipe314.github.io/foneboost/"/>
+    <Property Id="ARPHELPLINK" Value="https://github.com/FlavysonFelipe314/foneboost/issues"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="Programas" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="FoneBoost">
+@ARQUIVOS@
+            <Component Id="Atalhos" Guid="0B1C5A3E-6B8B-4C0E-9E7B-0E8C2F6D7A21" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\FoneBoost\Instalador" Name="atalhos" Type="integer" Value="1" KeyPath="yes"/>
+              <Shortcut Id="Menu" Directory="ProgramMenuFolder" Name="FoneBoost" Target="[INSTALLFOLDER]FoneBoost.exe" WorkingDirectory="INSTALLFOLDER" Icon="Icone.ico"/>
+              <Shortcut Id="Mesa" Directory="DesktopFolder" Name="FoneBoost" Target="[INSTALLFOLDER]FoneBoost.exe" WorkingDirectory="INSTALLFOLDER" Icon="Icone.ico"/>
+              <RemoveFolder Id="SemProgramas" Directory="Programas" On="uninstall"/>
+              <!-- Assume o lugar do instalador antigo (1.5.0 em .exe), que usava a mesma pasta. -->
+              <RemoveRegistryKey Root="HKCU" Key="@INNO@" Action="removeOnInstall"/>
+              <RemoveFile Id="SemInno" Name="unins000.*" On="both"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Completo" Title="FoneBoost">
+      <ComponentRef Id="Atalhos"/>
+@REFERENCIAS@
+    </Feature>
+
+    <!-- O próprio app se encerra e devolve o som do Windows antes de os arquivos mudarem. -->
+    <CustomAction Id="Encerrar" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]FoneBoost.exe&quot; --encerrar" Return="ignore"/>
+    <CustomAction Id="Remover" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]FoneBoost.exe&quot; --remover" Return="ignore"/>
+    <CustomAction Id="Abrir" FileKey="AppExe" ExeCommand="" Return="asyncNoWait"/>
+    <InstallExecuteSequence>
+      <Custom Action="Encerrar" Before="InstallValidate">WIX_UPGRADE_DETECTED</Custom>
+      <Custom Action="Remover" After="Encerrar">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Abrir o FoneBoost agora"/>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1"/>
+    <WixVariable Id="WixUILicenseRtf" Value="@TRABALHO@\licenca.rtf"/>
+    <WixVariable Id="WixUIDialogBmp" Value="@TRABALHO@\fundo.bmp"/>
+    <WixVariable Id="WixUIBannerBmp" Value="@TRABALHO@\faixa.bmp"/>
+    <UIRef Id="WixUI_Minimal"/>
+    <UI><Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="Abrir">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed</Publish></UI>
+  </Product>
+</Wix>

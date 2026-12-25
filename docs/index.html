@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -52,7 +52,7 @@
     <div class="intro" id="intro">
       <h1>Seu fone pode mais do que você ouve hoje.</h1>
       <p>O FoneBoost aumenta o volume, equaliza e escolhe o melhor som para o que está tocando no seu PC.</p>
-      <div class="row"><a class="btn" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost-Instalador.exe">Baixar para Windows</a><a class="link" href="#ouca">Ouvir a diferença</a></div>
+      <div class="row"><a class="btn" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost.msi">Baixar para Windows</a><a class="link" href="#ouca">Ouvir a diferença</a></div>
       <small>Grátis, código aberto, Windows 10 e 11</small>
     </div>
     <div class="louder" id="louder"><strong id="db">+0 dB</strong><p>além do 100% do Windows, com um limitador que segura os picos.</p></div>
@@ -60,11 +60,12 @@
 </section>
 
 <section class="demo" id="ouca">
+  <canvas id="land" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Não acredite. Ouça.</h2>
     <p class="lead">Coloque seu fone e compare. A música é gerada aqui na página, e os perfis usam a mesma curva do aplicativo.</p>
+    <p class="state" id="state">Aperte tocar e veja o som mudar a paisagem</p>
     <div class="console">
-      <div class="screen"><canvas id="spec" aria-hidden="true"></canvas><span id="state">Aperte tocar para começar</span></div>
       <div class="controls">
         <button class="play" id="play" aria-pressed="false" aria-label="Tocar a música de exemplo"><svg viewBox="0 0 24 24" width="30" aria-hidden="true"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         <div class="ab" role="group" aria-label="Comparar"><button data-ab="off" aria-pressed="false">Original</button><button data-ab="on" aria-pressed="true">Com FoneBoost</button></div>
@@ -81,7 +82,7 @@
     <div class="steps">
       <article data-shot="0"><h2>Tudo em uma tela só</h2><p>Volume de 0 a 100%, reforço, perfis e a música que está tocando. O app reconhece o fone conectado e guarda os ajustes de cada um.</p><img src="img/inicio.webp" alt="Tela inicial do FoneBoost" loading="lazy"></article>
       <article data-shot="1"><h2>Desenhe o seu som</h2><p>Arraste a curva e ouça na hora. São dez faixas, com o espectro ao vivo por trás, e você salva quantos perfis quiser.</p><img src="img/equalizador.webp" alt="Equalizador de dez faixas" loading="lazy"></article>
-      <article data-shot="2"><h2>Chame com um atalho</h2><p class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></p><p>O painel rápido aparece ao lado do relógio, em cima de qualquer programa. Clicou fora, ele some. Prefere outra combinação? Troque nos ajustes.</p><img class="tall" src="img/painel.webp" alt="Painel rápido" loading="lazy"></article>
+      <article data-shot="2"><h2>Chame com um atalho</h2><p class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></p><p>O painel rápido aparece ao lado do relógio, em cima de qualquer programa. Clicou fora, ele some. Prefere outra combinação? Troque nos ajustes.</p><div class="desk"><img class="tall" src="img/painel.webp" alt="Painel rápido aberto ao lado do relógio" loading="lazy"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><img src="img/icone.png" alt=""><span>21:47</span></div></div></article>
       <article data-shot="3"><h2>Sua voz também</h2><p>Bloqueie o ruído do microfone, escolha um tom, grave e compare o antes e o depois. Para usar a voz tratada no Discord ou no Meet, é preciso um cabo de áudio virtual.</p><img src="img/voz.webp" alt="Tela de voz" loading="lazy"></article>
     </div>
     <div class="frame" aria-hidden="true"><div class="tilt" id="tilt"><img src="img/inicio.webp" alt=""><img src="img/equalizador.webp" alt=""><img class="tall" src="img/painel.webp" alt=""><img src="img/voz.webp" alt=""></div></div>
@@ -126,10 +127,10 @@
     <img src="img/icone.png" alt="" width="96" height="96">
     <h2>Aumente agora</h2>
     <p class="lead">Um instalador, com tudo dentro. Não precisa de Python nem de nenhum outro programa.</p>
-    <a class="btn big" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost-Instalador.exe">Baixar o FoneBoost</a>
+    <a class="btn big" href="https://github.com/FlavysonFelipe314/foneboost/raw/download/FoneBoost.msi">Baixar o FoneBoost</a>
     <p class="fine">Windows 10 (versão 2004) ou 11, 64 bits.</p>
     <ol class="how">
-      <li><b>Abra o arquivo baixado.</b> O Windows pode mostrar “O Windows protegeu o computador”, porque o app ainda não tem assinatura paga. Clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.</li>
+      <li><b>Abra o arquivo baixado.</b> O Windows pode mostrar “O Windows protegeu o computador”, porque o app é novo e ainda não tem assinatura digital. Clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.</li>
       <li><b>Conclua a instalação.</b> Ela não pede senha de administrador.</li>
       <li><b>Conecte o fone e ligue o efeito.</b> O ícone fica ao lado do relógio.</li>
     </ol>
@@ -150,6 +151,6 @@
 </main>
 
 <footer><div class="wrap"><a class="logo" href="#topo"><img src="img/icone.png" alt="" width="30" height="30">FoneBoost</a><p>Criado por <a href="https://www.linkedin.com/in/flavysonfelipe/">Flavyson Felipe</a>. Código aberto no <a href="https://github.com/FlavysonFelipe314/foneboost">GitHub</a>.</p><p class="fine">Usa YAMNet, do Google, e RNNoise, da Xiph.Org. Marcas citadas pertencem aos seus donos.</p></div></footer>
-<script src="pagina.js?v=2" defer></script>
+<script src="pagina.js?v=3" defer></script>
 </body>
 </html>

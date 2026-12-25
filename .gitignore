@@ -4,6 +4,7 @@ __pycache__/
 /ajustes.tmp
 /restaurar.json
 /instalador/*.exe
+/instalador/*.msi
 /.claude/
 /pacote/
 /ferramentas/

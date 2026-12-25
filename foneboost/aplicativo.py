@@ -1,12 +1,13 @@
 """Abre o FoneBoost: uma janela por vez, tela de abertura, núcleo e interface."""
 import ctypes
 import os
+import shutil
 import sys
 import time
 from pathlib import Path
 from tkinter import messagebox
 
-from .caminhos import FROZEN, HERE
+from .caminhos import DATA, FROZEN, HERE
 
 
 def tie_window():
@@ -51,6 +52,24 @@ def already_open():
     return True
 
 
+def close_running(limit=12):
+    """Pede ao app aberto que se encerre e espera; o instalador usa antes de trocar os arquivos."""
+    import psutil
+    kernel = ctypes.WinDLL("kernel32")
+    kernel.OpenEventW.restype = ctypes.c_void_p
+    kernel.SetEvent.argtypes = [ctypes.c_void_p]
+    event = kernel.OpenEventW(0x0002, False, "FoneBoost-fechar")
+    if event:
+        kernel.SetEvent(event)
+    folder, end = str(Path(sys.executable).parent).lower(), time.monotonic() + limit
+    while time.monotonic() < end:
+        others = [p for p in psutil.process_iter(["exe"]) if p.pid != os.getpid()
+                  and (p.info["exe"] or "").lower().startswith(folder)]
+        if not others:
+            break
+        time.sleep(0.2)
+
+
 def self_test(report):
     """Confere se o pacote está completo, sem abrir janela."""
     import numpy as np
@@ -79,6 +98,11 @@ def main():
     if sys.argv[1:2] == ["--guarda"]:
         from .audio import saida
         return saida.guard(int(sys.argv[2]))
+    if FROZEN and sys.argv[1:2] in (["--encerrar"], ["--remover"]):
+        close_running()
+        if sys.argv[1] == "--remover":
+            shutil.rmtree(DATA, ignore_errors=True)
+        return
     if sys.argv[1:2] == ["--autoteste"]:
         return self_test(sys.argv[2])
     try:
