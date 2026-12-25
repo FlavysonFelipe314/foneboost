@@ -68,7 +68,7 @@ Medido com o efeito ligado, em um notebook com Ryzen 5 7520U e 8 GB:
 | Memória em uso, janela aberta e IA ligada | 374 MB | 385 MB |
 | Memória reservada, janela aberta e IA ligada | 1.218 MB | **485 MB** |
 | Instalado em disco | 255 MB | **173 MB** |
-| Instalador | 93 MB | **70 MB** |
+| Instalador | 93 MB | **75 MB** |
 
 O motor usa cerca de 15% de um núcleo, perto de 2% desse processador, e quase nada em silêncio. De onde veio a diferença:
 
