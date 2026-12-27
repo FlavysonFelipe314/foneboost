@@ -101,6 +101,8 @@ A espera mediana até o perfil certo foi de 2 segundos. Em 4 dos 43 trechos de m
 
 Os números por gravação estão em [`resultado.json`](avaliacao/resultado.json). Para repetir: `python avaliacao/avaliar.py <pasta>`.
 
+Quer ajudar no projeto? Veja o [guia de contribuição](CONTRIBUTING.md).
+
 ## Rodar pelo código
 
 Com o Python 3.13 de 64 bits:
